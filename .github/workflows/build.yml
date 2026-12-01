@@ -1,8 +1,5 @@
 name: Build Haminhquan Launcher
-on:
-  workflow_dispatch:
-  push:
-    branches: [ v3_openjdk ]
+on: [push]
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -15,10 +12,20 @@ jobs:
         with:
           java-version: '17'
           distribution: 'temurin'
+      - name: Set up JDK 8
+        uses: actions/setup-java@v4
+        with:
+          java-version: '8'
+          distribution: 'temurin'
+      - name: Set up JDK 17 again
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
       - name: Build APK
-        run: chmod +x gradlew && ./gradlew :app_pojavlauncher:assembleDebug
+        run: chmod +x gradlew && ./gradlew :app_pojavlauncher:assembleDebug --stacktrace
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: Haminhquan-Launcher-APK
-          path: app_pojavlauncher/build/outputs/apk/debug/*.apk
+          name: Haminhquan-Launcher
+                  path: app_pojavlauncher/build/outputs/apk/debug/*.apk

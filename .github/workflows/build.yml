@@ -19,7 +19,6 @@ jobs:
           distribution: 'temurin'
       - name: Set up JDK 17 again
         uses: actions/setup-java@v4
-        with:
           java-version: '17'
           distribution: 'temurin'
       - name: Build APK
@@ -28,4 +27,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: Haminhquan-Launcher
-                  path: app_pojavlauncher/build/outputs/apk/debug/*.apk
+          path: "app_pojavlauncher/build/outputs/apk/debug/*.apk"
